@@ -35,7 +35,7 @@
     <link rel="preload"
         href="./cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67bc6274c5b4108b123aa4d5_MonaSans-VariableFont_wdth,wght.woff2"
         as="font" type="font/woff2" crossorigin>
-    <script defer src="./lando.itsoffbrand.io/dev-js/lando-by-OFF+BRAND.05.js?v=coder4"></script>
+    <script defer src="./lando.itsoffbrand.io/dev-js/lando-by-OFF+BRAND.05.js?v=coder7"></script>
     <style>
         .w-webflow-badge {
             display: none !important;
@@ -1652,6 +1652,7 @@
                    3. Tablet & Phone — Preserve Exact Laptop Layout & Animations (<= 991px)
                    ========================================================================== */
                 @media screen and (max-width: 991px) {
+
                     /* Navbar: Exact 3-Part Laptop Layout */
                     .nav-inner {
                         padding: max(0.85rem, env(safe-area-inset-top)) max(var(--padding--container), env(safe-area-inset-right)) 0.85rem max(var(--padding--container), env(safe-area-inset-left));
@@ -2105,8 +2106,8 @@
                         align-items: end;
                     }
 
-                    #projects .title-layout.grid-main > *,
-                    #stack .title-layout.grid-main > * {
+                    #projects .title-layout.grid-main>*,
+                    #stack .title-layout.grid-main>* {
                         grid-column: auto !important;
                         grid-area: auto !important;
                     }
@@ -2302,7 +2303,7 @@
                     }
 
                     /* Footer: Exact Laptop 3-Column Stage + Enlarged Links & Credits */
-                    .s.is-footer > .spacer._14rem {
+                    .s.is-footer>.spacer._14rem {
                         height: 7rem;
                     }
 
@@ -2473,7 +2474,7 @@
                         line-height: 1.04 !important;
                     }
 
-                    .s.is-footer > .spacer._14rem {
+                    .s.is-footer>.spacer._14rem {
                         height: 4.5rem;
                     }
                 }
@@ -2640,10 +2641,1849 @@
                         font-size: clamp(1.7rem, 6.2vh, 2.5rem);
                     }
                 }
+
+                /* ==========================================================================
+                   8. Organized Hero Action Dock & Interactive Elements (Overlay Only — Original 3D Hero Preserved)
+                   ========================================================================== */
+                @keyframes heroAddonWheel {
+                    0% {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+
+                    70% {
+                        opacity: 0.25;
+                        transform: translateY(4px);
+                    }
+
+                    100% {
+                        opacity: 0;
+                        transform: translateY(4px);
+                    }
+                }
+
+                .hero-addon-dock {
+                    position: absolute;
+                    right: clamp(1.25rem, 2.8vw, 2.5rem);
+                    bottom: clamp(1.25rem, 2.8vw, 2.25rem);
+                    z-index: 25;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-end;
+                    gap: 0.7rem;
+                    pointer-events: auto;
+                    transition: opacity 0.35s ease, transform 0.35s ease;
+                }
+
+                .hero-addon-dock.is-scrolled-past,
+                .hero-addon-scroll.is-scrolled-past {
+                    opacity: 0 !important;
+                    pointer-events: none !important;
+                    transform: translateY(12px);
+                }
+
+                .hero-addon-scroll.is-scrolled-past {
+                    transform: translate(-50%, 12px);
+                }
+
+                .hero-addon-btns {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: flex-end;
+                    align-items: center;
+                    gap: 0.65rem;
+                }
+
+                .hero-addon-btns .btn-w {
+                    height: 2.95rem;
+                    padding-inline: 1.2rem;
+                    border-radius: 0.65rem;
+                    text-decoration: none;
+                    -webkit-tap-highlight-color: transparent;
+                    touch-action: manipulation;
+                    transition:
+                        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.24s ease,
+                        background-color 0.24s ease,
+                        border-color 0.24s ease,
+                        color 0.24s ease;
+                }
+
+                .hero-addon-btns .btn-w:hover,
+                .hero-addon-btns .btn-w.is-touch-active {
+                    transform: translateY(-2px);
+                    box-shadow: 0 12px 26px rgba(40, 44, 32, 0.16);
+                }
+
+                .hero-addon-btns .btn-w:active {
+                    transform: scale(0.97);
+                }
+
+                .hero-addon-btns .btn-w.is-hero-outline {
+                    background-color: rgba(255, 255, 255, 0.92);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    color: var(--color--dark-green, #282c20);
+                    border: 1.5px solid var(--color--dark-green, #282c20);
+                }
+
+                .hero-addon-btns .btn-w.is-hero-outline:hover,
+                .hero-addon-btns .btn-w.is-hero-outline.is-touch-active {
+                    background-color: var(--color--dark-green, #282c20);
+                    color: #ffffff;
+                }
+
+                .hero-addon-arrow {
+                    display: block;
+                    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+                }
+
+                .hero-addon-btns .btn-w:hover .hero-addon-arrow,
+                .hero-addon-btns .btn-w.is-touch-active .hero-addon-arrow {
+                    transform: translateX(3px);
+                }
+
+                .hero-addon-tech {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: flex-end;
+                    align-items: center;
+                    gap: 0.45rem;
+                    padding: 0.42rem;
+                    border-radius: 0.9rem;
+                    background: rgba(255, 255, 255, 0.82);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+                    border: 1px solid rgba(40, 44, 32, 0.1);
+                    box-shadow: 0 10px 26px rgba(40, 44, 32, 0.07);
+                }
+
+                .hero-addon-chip {
+                    width: 2.35rem;
+                    height: 2.35rem;
+                    border-radius: 0.62rem;
+                    background: #ffffff;
+                    border: 1px solid rgba(40, 44, 32, 0.08);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    -webkit-tap-highlight-color: transparent;
+                    touch-action: manipulation;
+                    transition:
+                        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.24s ease,
+                        box-shadow 0.24s ease;
+                }
+
+                .hero-addon-chip:hover,
+                .hero-addon-chip:active {
+                    transform: translateY(-3px);
+                    border-color: var(--color--dark-green, #282c20);
+                    box-shadow: 0 8px 18px rgba(40, 44, 32, 0.12);
+                }
+
+                .hero-addon-scroll {
+                    position: absolute;
+                    left: 50%;
+                    bottom: 1.35rem;
+                    transform: translateX(-50%);
+                    z-index: 24;
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    padding: 0.4rem 0.85rem;
+                    border-radius: 999px;
+                    background: rgba(255, 255, 255, 0.78);
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    border: 1px solid rgba(40, 44, 32, 0.1);
+                    color: var(--color--dark-green, #282c20);
+                    font-family: 'Mona Sans', sans-serif;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                    text-decoration: none;
+                    pointer-events: auto;
+                    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.2s ease;
+                }
+
+                .hero-addon-scroll:hover {
+                    border-color: rgba(40, 44, 32, 0.32);
+                }
+
+                .hero-addon-mouse {
+                    width: 0.9rem;
+                    height: 1.35rem;
+                    border-radius: 999px;
+                    border: 1.5px solid var(--color--dark-green, #282c20);
+                    display: inline-flex;
+                    justify-content: center;
+                    padding-top: 0.24rem;
+                    box-sizing: border-box;
+                }
+
+                .hero-addon-wheel {
+                    width: 0.18rem;
+                    height: 0.3rem;
+                    border-radius: 999px;
+                    background: var(--color--dark-green, #282c20);
+                    animation: heroAddonWheel 1.6s infinite;
+                }
+
+                @media screen and (max-width: 991px) {
+                    .hero-addon-dock {
+                        bottom: 5.5rem;
+                        right: max(var(--padding--container), env(safe-area-inset-right));
+                    }
+
+                    .hero-addon-chip {
+                        width: 2.15rem;
+                        height: 2.15rem;
+                    }
+                }
+
+                @media screen and (max-width: 767px) {
+                    .hero-addon-dock {
+                        top: calc(var(--nav-height, 4.4rem) + 0.55rem);
+                        bottom: auto;
+                        left: 50%;
+                        right: auto;
+                        transform: translateX(-50%);
+                        width: calc(100% - 1.6rem);
+                        max-width: 23rem;
+                        align-items: center;
+                        gap: 0.5rem;
+                    }
+
+                    .hero-addon-dock.is-scrolled-past {
+                        transform: translate(-50%, -10px);
+                    }
+
+                    .hero-addon-scroll {
+                        display: none !important;
+                    }
+
+                    .hero-addon-btns {
+                        width: 100%;
+                        justify-content: center;
+                        gap: 0.5rem;
+                    }
+
+                    .hero-addon-btns .btn-w {
+                        flex: 1 1 0;
+                        justify-content: center;
+                        height: 2.65rem;
+                        padding-inline: 0.75rem;
+                    }
+
+                    .hero-addon-btns .btn-text {
+                        font-size: 0.82rem !important;
+                    }
+
+                    .hero-addon-tech {
+                        justify-content: center;
+                        padding: 0.32rem;
+                        gap: 0.32rem;
+                    }
+
+                    .hero-addon-chip {
+                        width: 2rem;
+                        height: 2rem;
+                    }
+                }
+
+                @media screen and (max-width: 380px) {
+                    .hero-addon-btns .btn-w {
+                        height: 2.5rem;
+                        padding-inline: 0.55rem;
+                    }
+
+                    .hero-addon-btns .btn-text {
+                        font-size: 0.75rem !important;
+                    }
+
+                    .hero-addon-chip {
+                        width: 1.85rem;
+                        height: 1.85rem;
+                    }
+                }
+
+                @media screen and (max-height: 520px) and (orientation: landscape) {
+                    .hero-addon-dock {
+                        top: auto;
+                        bottom: 4.8rem;
+                        left: auto;
+                        right: 1rem;
+                        transform: none;
+                        width: auto;
+                        align-items: flex-end;
+                    }
+
+                    .hero-addon-tech,
+                    .hero-addon-scroll {
+                        display: none !important;
+                    }
+                }
+
+                /* ==========================================================================
+                   9. All-Sections Professional Responsive System
+                   ========================================================================== */
+                .s:not(.is-horizontal-track):not(.home-hero):not(.is-footer) {
+                    overflow-x: clip;
+                }
+
+                .btn-w,
+                .text-link-w,
+                .nav-ham,
+                .helmet-grid-item-w {
+                    -webkit-tap-highlight-color: transparent;
+                    touch-action: manipulation;
+                }
+
+                .btn-w:focus-visible,
+                .text-link-w:focus-visible,
+                .nav-ham:focus-visible {
+                    outline: 2px solid var(--color--lime, #d2ff00);
+                    outline-offset: 3px;
+                }
+
+                .s.is-home-collabs .marquee-offest-w {
+                    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+                    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+                }
+
+                @media screen and (min-width: 1600px) {
+                    #projects .title-layout.grid-main,
+                    #stack .title-layout.grid-main,
+                    .grid-main.exe-grid {
+                        max-width: 88rem;
+                        margin-inline: auto;
+                    }
+
+                    .impact-content-w.is-home {
+                        max-width: 72rem;
+                    }
+                }
+
+                @media screen and (max-width: 991px) {
+                    .spacer._20rem.tablet-reduce {
+                        height: clamp(4.5rem, 9vw, 8.5rem) !important;
+                    }
+
+                    .spacer._8rem {
+                        height: clamp(3rem, 6vw, 5rem) !important;
+                    }
+
+                    .spacer._8-75rem.m-6rem {
+                        height: clamp(3rem, 6vw, 5rem) !important;
+                    }
+
+                    .callout-layout {
+                        gap: 1.5rem;
+                        align-items: center;
+                        text-align: center;
+                    }
+
+                    .callout-socials-links-layout .text-link-w {
+                        padding: 0.45rem 0.65rem;
+                        min-height: 2.75rem;
+                        display: inline-flex;
+                        align-items: center;
+                    }
+                }
+
+                @media screen and (max-width: 767px) {
+                    #projects .title-layout.grid-main,
+                    #stack .title-layout.grid-main {
+                        grid-template-columns: 1fr !important;
+                        align-items: start !important;
+                        gap: 1rem !important;
+                    }
+
+                    #projects .title-para-w.mw,
+                    #stack .title-para-w.mw {
+                        max-width: 100% !important;
+                    }
+
+                    .grid-main.exe-grid {
+                        grid-template-columns: 1fr !important;
+                        gap: 2.5rem !important;
+                        align-items: stretch !important;
+                    }
+
+                    .exe-text-w .g-title-layout {
+                        gap: 1.15rem !important;
+                    }
+
+                    .exe-text-w .btn-w {
+                        min-height: 3rem;
+                    }
+
+                    .exe-cta-img-w.is-4 {
+                        display: none !important;
+                    }
+
+                    .exe-col-2 {
+                        max-width: 24rem;
+                        margin-inline: auto;
+                        padding-inline: 0.75rem;
+                        box-sizing: border-box;
+                    }
+
+                    .exe-cta-img-w.is-1 {
+                        top: 0 !important;
+                    }
+
+                    .exe-cta-img-w.is-2 {
+                        inset: 8% 0 auto auto !important;
+                        width: 48% !important;
+                    }
+
+                    .exe-cta-img-w.is-3 {
+                        inset: auto auto -6% 0 !important;
+                        width: 38% !important;
+                    }
+
+                    .exe-cta-sticker-w {
+                        inset: auto 2% -5% auto !important;
+                        width: 36% !important;
+                    }
+
+                    .helmet-grid-item-text-w {
+                        max-width: 62% !important;
+                        overflow: hidden;
+                    }
+
+                    .text-title-small-label.text {
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+
+                    .impact-content-w.is-home {
+                        padding: 3.5rem 1.15rem 4.25rem !important;
+                        gap: 1.5rem !important;
+                    }
+
+                    .c.is-callout {
+                        padding-top: 4rem !important;
+                        padding-bottom: 4rem !important;
+                    }
+
+                    .spacer._20rem.tablet-reduce {
+                        height: 3.75rem !important;
+                    }
+
+                    .spacer._8rem,
+                    .spacer._8-75rem.m-6rem {
+                        height: 2.5rem !important;
+                    }
+
+                    .spacer.is-exe {
+                        height: 3.5rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 540px) {
+                    .otot-home-inner {
+                        min-height: auto !important;
+                        padding: 4.25rem 0.5rem 5.5rem !important;
+                    }
+
+                    .otot-home-layout {
+                        grid-template-columns: 1fr !important;
+                        gap: 2.25rem !important;
+                        max-width: 24rem !important;
+                    }
+
+                    .otot-home-text-col.is-1,
+                    .otot-home-text-col.is-2 {
+                        text-align: center !important;
+                        align-items: center !important;
+                    }
+
+                    .otot-home-p-w {
+                        margin-inline: auto !important;
+                        max-width: 26ch !important;
+                    }
+
+                    .otot-home-img-w.is-1,
+                    .otot-home-img-w.is-2 {
+                        opacity: 0.24 !important;
+                        height: 18rem !important;
+                    }
+
+                    .otot-home-end-img-w {
+                        min-height: 17rem !important;
+                        height: 17rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 479px) {
+                    .helmet-grid {
+                        grid-template-columns: 1fr !important;
+                        max-width: 23rem;
+                        margin-inline: auto;
+                        gap: 1.35rem !important;
+                    }
+
+                    .helmet-grid-item-text-w {
+                        max-width: 66% !important;
+                        right: 0.65rem !important;
+                        bottom: 0.55rem !important;
+                    }
+
+                    .callout-socials-card-layout {
+                        height: 24rem !important;
+                    }
+
+                    .callout-socials-card-w {
+                        width: 13.5rem !important;
+                        border-radius: 1.75rem !important;
+                    }
+
+                    .callout-socials-intro-w {
+                        margin-top: 1.5rem !important;
+                        padding-inline: 0.75rem;
+                    }
+                }
+
+                @media screen and (max-width: 380px) {
+                    #projects .c.home-helmets,
+                    #stack .c.is-home-collabs,
+                    .c.is-lando-exe {
+                        padding-left: 0.85rem !important;
+                        padding-right: 0.85rem !important;
+                    }
+
+                    #projects .text-title-lg-mona,
+                    #projects .text-title-lg-brier,
+                    #stack .text-title-lg-mona,
+                    #stack .text-title-lg-brier {
+                        font-size: clamp(1.85rem, 8.5vw, 2.3rem) !important;
+                    }
+
+                    .exe-text-w .text-impact-lg-mona.reduce {
+                        font-size: 1.8rem !important;
+                    }
+
+                    .c.is-callout .btn-w,
+                    .exe-text-w .btn-w {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+
+                @media screen and (max-height: 520px) and (orientation: landscape) {
+                    .otot-home-inner {
+                        min-height: auto !important;
+                        padding: 3rem 0 4rem !important;
+                    }
+
+                    .impact-content-w.is-home {
+                        padding: 3rem 1.25rem 3.5rem !important;
+                    }
+
+                    .c.is-callout {
+                        padding-top: 3rem !important;
+                        padding-bottom: 3rem !important;
+                    }
+
+                    .callout-socials-card-layout {
+                        height: 20rem !important;
+                    }
+                }
+
+                /* ==========================================================================
+                   10. Mobile Hero Visual & Readability Precision Fixes
+                   ========================================================================== */
+                .hero-addon-btns .btn-inner {
+                    gap: 0.4rem !important;
+                    flex-wrap: nowrap !important;
+                    align-items: center !important;
+                }
+
+                .hero-addon-btns .btn-icon-w {
+                    flex-shrink: 0 !important;
+                }
+
+                .hero-addon-btns .btn-inner-text-w {
+                    overflow: clip !important;
+                    height: 1.2em !important;
+                    line-height: 1.2 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                }
+
+                .hero-addon-btns .btn-text {
+                    white-space: nowrap !important;
+                    line-height: 1.2 !important;
+                    --text-offset: 1.2em !important;
+                }
+
+                @media screen and (max-width: 991px) {
+                    .home-hero-next-race-w {
+                        width: 7.4rem !important;
+                        height: 14.8rem !important;
+                    }
+
+                    .home-hero-next-race-w .text-eyebrow {
+                        font-size: 0.56rem !important;
+                        line-height: 1.15 !important;
+                        letter-spacing: 0.02em !important;
+                        text-align: center !important;
+                    }
+
+                    .home-hero-next-race-w .eyebrow-w {
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        align-items: center !important;
+                        padding-inline: 0.3rem !important;
+                        box-sizing: border-box !important;
+                    }
+
+                    .home-hero-next-race-w .home-hero-next-race-row {
+                        width: 100% !important;
+                        padding-inline: 0.25rem !important;
+                        box-sizing: border-box !important;
+                    }
+
+                    .home-hero-next-race-top {
+                        left: 0.2rem !important;
+                    }
+
+                    .home-hero-touch-controls-w {
+                        bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.9rem)) !important;
+                        right: max(0.85rem, env(safe-area-inset-right)) !important;
+                    }
+
+                    .home-hero-touch-desc-w {
+                        right: 4rem !important;
+                    }
+
+                    .home-hero-touch-desc-w .text-eyebrow.touch-desc {
+                        background: rgba(255, 255, 255, 0.88);
+                        backdrop-filter: blur(8px);
+                        -webkit-backdrop-filter: blur(8px);
+                        border: 1px solid rgba(40, 44, 32, 0.14);
+                        border-radius: 999px;
+                        padding: 0.28rem 0.65rem;
+                        color: #282c20 !important;
+                        font-size: 0.64rem !important;
+                        font-weight: 700 !important;
+                        letter-spacing: 0.04em;
+                        white-space: nowrap;
+                        box-shadow: 0 6px 16px rgba(40, 44, 32, 0.08);
+                    }
+                }
+
+                @media screen and (max-width: 767px) {
+                    .btn-w .btn-inner-text-w {
+                        overflow: clip !important;
+                        height: 1.2em !important;
+                        line-height: 1.2 !important;
+                    }
+
+                    .btn-w .btn-text {
+                        white-space: nowrap !important;
+                        line-height: 1.2 !important;
+                        --text-offset: 1.2em !important;
+                    }
+
+                    .hero-addon-dock {
+                        top: calc(var(--nav-height, 3.75rem) + 0.25rem) !important;
+                        gap: 0.4rem !important;
+                        width: calc(100% - 1.5rem) !important;
+                        max-width: 22.5rem !important;
+                    }
+
+                    .hero-addon-btns {
+                        gap: 0.45rem !important;
+                    }
+
+                    .hero-addon-btns .btn-w {
+                        flex: 1 1 0 !important;
+                        min-width: 0 !important;
+                        height: 2.55rem !important;
+                        padding-inline: 0.65rem !important;
+                    }
+
+                    .hero-addon-btns .btn-w:first-child .btn-icon-w:first-child {
+                        display: none !important;
+                    }
+
+                    .hero-addon-btns .btn-text {
+                        font-size: clamp(0.72rem, 3.1vw, 0.84rem) !important;
+                    }
+
+                    .hero-addon-tech {
+                        padding: 0.28rem 0.36rem !important;
+                        gap: 0.3rem !important;
+                    }
+
+                    .hero-addon-chip {
+                        width: 1.85rem !important;
+                        height: 1.85rem !important;
+                        border-radius: 0.5rem !important;
+                    }
+
+                    .hero-addon-chip svg {
+                        width: 14px !important;
+                        height: 14px !important;
+                    }
+
+                    .home-hero-next-race-w {
+                        width: 6.8rem !important;
+                        height: 13.6rem !important;
+                        bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.9rem)) !important;
+                        left: max(0.75rem, env(safe-area-inset-left)) !important;
+                    }
+
+                    .home-hero-next-race-w .text-eyebrow {
+                        font-size: 0.52rem !important;
+                        line-height: 1.12 !important;
+                    }
+
+                    .home-hero-next-race-rive-w {
+                        width: 3.1rem !important;
+                        height: 2.5rem !important;
+                    }
+
+                    .base-helmet-rive-w {
+                        width: 2.4rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 380px) {
+                    .hero-addon-btns .btn-w {
+                        height: 2.4rem !important;
+                        padding-inline: 0.5rem !important;
+                    }
+
+                    .hero-addon-btns .btn-text {
+                        font-size: 0.7rem !important;
+                    }
+
+                    .hero-addon-chip {
+                        width: 1.72rem !important;
+                        height: 1.72rem !important;
+                    }
+                }
+
+                /* ==========================================================================
+                   11. Unified Spacing Rhythm, Scroll Color Consistency & WCAG Contrast System
+                   ========================================================================== */
+                :root {
+                    --space-section-y: clamp(3.75rem, 7vw, 7.5rem);
+                    --space-section-x: clamp(1rem, 4vw, 3.5rem);
+                    --space-block-gap: clamp(1.5rem, 3vw, 2.75rem);
+                    --space-card-gap: clamp(1rem, 2.2vw, 1.75rem);
+                    --content-max-w: 84rem;
+                }
+
+                /* Harmonized Spacing Rhythm Across All Sections & Viewports */
+                .spacer._20rem.tablet-reduce {
+                    height: clamp(3.5rem, 7.5vw, 9rem) !important;
+                }
+
+                .spacer._14rem {
+                    height: clamp(3.5rem, 7vw, 7.5rem) !important;
+                }
+
+                .spacer._8rem,
+                .spacer._8-75rem.m-6rem,
+                .spacer.is-exe {
+                    height: clamp(2.5rem, 5vw, 5.5rem) !important;
+                }
+
+                .c.home-helmets,
+                .c.is-lando-exe,
+                .c.is-home-collabs,
+                .c.is-callout,
+                .c.is-callout-socials {
+                    padding-inline: var(--space-section-x);
+                }
+
+                #projects .title-layout.grid-main,
+                #stack .title-layout.grid-main {
+                    margin-bottom: var(--space-block-gap);
+                }
+
+                .impact-content-w.is-home {
+                    padding-block: var(--space-section-y);
+                    padding-inline: var(--space-section-x);
+                    gap: var(--space-block-gap);
+                }
+
+                .c.is-callout {
+                    padding-block: var(--space-section-y);
+                }
+
+                .callout-layout {
+                    gap: var(--space-block-gap);
+                }
+
+                .helmet-grid {
+                    gap: var(--space-card-gap) !important;
+                }
+
+                .exe-text-w .g-title-layout {
+                    gap: clamp(1.1rem, 2vw, 1.75rem);
+                }
+
+                /* Dark Sections WCAG AA / AAA Contrast (#282C20 & #111112) */
+                .impact-content-w.is-home {
+                    color: #ebeee0;
+                }
+
+                .impact-content-w.is-home .text-eyebrow {
+                    color: #d5dac8;
+                }
+
+                .impact-content-w.is-home .text-impact-lg-mona strong {
+                    color: #c8e938;
+                }
+
+                .s.home-marquee .text-eyebrow {
+                    color: #ebeee0 !important;
+                }
+
+                #projects .text-title-lg-mona,
+                .c.is-callout .text-cta-short-intro {
+                    color: #f4f4ed !important;
+                }
+
+                #projects .text-title-lg-brier.c-lime-off {
+                    color: #c8e938 !important;
+                }
+
+                #projects .title-para-w.c-grey-on-track,
+                #projects .text-body-reg-mona {
+                    color: #d5dac8 !important;
+                }
+
+                #projects .helmet-grid-item-text-w {
+                    background: rgba(17, 17, 18, 0.78);
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    padding: 0.25rem 0.65rem;
+                    border-radius: 0.45rem;
+                    border: 1px solid rgba(244, 244, 237, 0.12);
+                }
+
+                #projects .text-title-small-label.text {
+                    color: #f4f4ed !important;
+                }
+
+                #projects .text-title-small-label.date {
+                    color: #c8e938 !important;
+                }
+
+                /* Horizontal Scroll Dark -> Light Scrub Safety */
+                .horizontal-item-w .eyebrow-w.c-dark-green-tint-2 {
+                    color: #282c20 !important;
+                    background: rgba(244, 244, 237, 0.88);
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    padding: 0.3rem 0.7rem;
+                    border-radius: 999px;
+                    border: 1px solid rgba(40, 44, 32, 0.14);
+                    width: fit-content;
+                }
+
+                .horizontal-item-w .horizontal-item-text.c-dark-green-tint-1 {
+                    color: #282c20 !important;
+                    text-shadow: 0 2px 18px rgba(244, 244, 237, 0.92);
+                }
+
+                .horizontal-item-w .horizontal-item-text:not(.c-dark-green-tint-1) {
+                    color: #f4f4ed !important;
+                    text-shadow: 0 2px 18px rgba(40, 44, 32, 0.75);
+                }
+
+                /* Light Sections WCAG AA / AAA Contrast (#F4F4ED) */
+                .s.is-otot-home,
+                .s.is-lando-exe,
+                #stack,
+                .s.is-callout-socials {
+                    color: #282c20;
+                }
+
+                .s.is-lando-exe {
+                    background-color: var(--color--white, #f4f4ed);
+                }
+
+                .s.is-otot-home .text-body-reg-mona,
+                .s.is-lando-exe .text-body-reg-mona,
+                #stack .text-body-reg-mona,
+                .s.is-callout-socials .text-body-reg-mona {
+                    color: #3d4135 !important;
+                }
+
+                .s.is-lando-exe .text-eyebrow,
+                #stack .text-eyebrow,
+                .s.is-callout-socials .text-eyebrow {
+                    color: #474b3e !important;
+                }
+
+                .s.is-callout-socials .callout-socials-links-layout .btn-text {
+                    color: #282c20 !important;
+                }
+
+                /* Scroll-Aware Navbar Contrast Protection */
+                [data-nav-theme="light"] .nav-brand [nav-brand-path="1"] {
+                    fill: #f4f4ed !important;
+                }
+
+                [data-nav-theme="light"] .nav-brand [nav-brand-path="2"] {
+                    fill: #d2ff00 !important;
+                }
+
+                [data-nav-theme="dark"] .nav-brand [nav-brand-path="1"],
+                [data-nav-theme="dark"] .nav-brand [nav-brand-path="2"] {
+                    fill: #282c20 !important;
+                }
+
+                .nav .nav-brand-link,
+                .nav .nav-middle {
+                    transition:
+                        background-color 0.28s ease,
+                        box-shadow 0.28s ease,
+                        padding 0.28s ease,
+                        color var(--animation-default);
+                }
+
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-brand-link,
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-middle {
+                    background: rgba(244, 244, 237, 0.82);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border-radius: 0.65rem;
+                    padding: 0.25rem 0.55rem;
+                    box-shadow: 0 6px 20px rgba(40, 44, 32, 0.08);
+                }
+
+                .nav.is-scrolled[data-nav-theme="light"] .nav-brand-link,
+                .nav.is-scrolled[data-nav-theme="light"] .nav-middle {
+                    background: rgba(24, 26, 20, 0.72);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border-radius: 0.65rem;
+                    padding: 0.25rem 0.55rem;
+                    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+                }
+
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-ham {
+                    background-color: rgba(244, 244, 237, 0.86) !important;
+                }
+
+                .nav.is-scrolled[data-nav-theme="light"] .nav-ham {
+                    background-color: rgba(24, 26, 20, 0.72) !important;
+                }
+
+                /* ==========================================================================
+                   10. Mobile Hero Visual & Readability Precision Fixes
+                   ========================================================================== */
+                .hero-addon-btns .btn-inner {
+                    gap: 0.4rem !important;
+                    flex-wrap: nowrap !important;
+                    align-items: center !important;
+                }
+
+                .hero-addon-btns .btn-icon-w {
+                    flex-shrink: 0 !important;
+                }
+
+                .hero-addon-btns .btn-inner-text-w {
+                    overflow: clip !important;
+                    height: 1.2em !important;
+                    line-height: 1.2 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                }
+
+                .hero-addon-btns .btn-text {
+                    white-space: nowrap !important;
+                    line-height: 1.2 !important;
+                    --text-offset: 1.2em !important;
+                }
+
+                @media screen and (max-width: 991px) {
+                    .home-hero-next-race-w {
+                        width: 7.4rem !important;
+                        height: 14.8rem !important;
+                    }
+
+                    .home-hero-next-race-w .text-eyebrow {
+                        font-size: 0.56rem !important;
+                        line-height: 1.15 !important;
+                        letter-spacing: 0.02em !important;
+                        text-align: center !important;
+                    }
+
+                    .home-hero-next-race-w .eyebrow-w {
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        align-items: center !important;
+                        padding-inline: 0.3rem !important;
+                        box-sizing: border-box !important;
+                    }
+
+                    .home-hero-next-race-w .home-hero-next-race-row {
+                        width: 100% !important;
+                        padding-inline: 0.25rem !important;
+                        box-sizing: border-box !important;
+                    }
+
+                    .home-hero-next-race-top {
+                        left: 0.2rem !important;
+                    }
+
+                    .home-hero-touch-controls-w {
+                        bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.9rem)) !important;
+                        right: max(0.85rem, env(safe-area-inset-right)) !important;
+                    }
+
+                    .home-hero-touch-desc-w {
+                        right: 4rem !important;
+                    }
+
+                    .home-hero-touch-desc-w .text-eyebrow.touch-desc {
+                        background: rgba(255, 255, 255, 0.88);
+                        backdrop-filter: blur(8px);
+                        -webkit-backdrop-filter: blur(8px);
+                        border: 1px solid rgba(40, 44, 32, 0.14);
+                        border-radius: 999px;
+                        padding: 0.28rem 0.65rem;
+                        color: #282c20 !important;
+                        font-size: 0.64rem !important;
+                        font-weight: 700 !important;
+                        letter-spacing: 0.04em;
+                        white-space: nowrap;
+                        box-shadow: 0 6px 16px rgba(40, 44, 32, 0.08);
+                    }
+                }
+
+                @media screen and (max-width: 767px) {
+                    .btn-w .btn-inner-text-w {
+                        overflow: clip !important;
+                        height: 1.2em !important;
+                        line-height: 1.2 !important;
+                    }
+
+                    .btn-w .btn-text {
+                        white-space: nowrap !important;
+                        line-height: 1.2 !important;
+                        --text-offset: 1.2em !important;
+                    }
+
+                    .hero-addon-dock {
+                        top: calc(var(--nav-height, 3.75rem) + 0.25rem) !important;
+                        gap: 0.4rem !important;
+                        width: calc(100% - 1.5rem) !important;
+                        max-width: 22.5rem !important;
+                    }
+
+                    .hero-addon-btns {
+                        gap: 0.45rem !important;
+                    }
+
+                    .hero-addon-btns .btn-w {
+                        flex: 1 1 0 !important;
+                        min-width: 0 !important;
+                        height: 2.55rem !important;
+                        padding-inline: 0.65rem !important;
+                    }
+
+                    .hero-addon-btns .btn-w:first-child .btn-icon-w:first-child {
+                        display: none !important;
+                    }
+
+                    .hero-addon-btns .btn-text {
+                        font-size: clamp(0.72rem, 3.1vw, 0.84rem) !important;
+                    }
+
+                    .hero-addon-tech {
+                        padding: 0.28rem 0.36rem !important;
+                        gap: 0.3rem !important;
+                    }
+
+                    .hero-addon-chip {
+                        width: 1.85rem !important;
+                        height: 1.85rem !important;
+                        border-radius: 0.5rem !important;
+                    }
+
+                    .hero-addon-chip svg {
+                        width: 14px !important;
+                        height: 14px !important;
+                    }
+
+                    .home-hero-next-race-w {
+                        width: 6.8rem !important;
+                        height: 13.6rem !important;
+                        bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.9rem)) !important;
+                        left: max(0.75rem, env(safe-area-inset-left)) !important;
+                    }
+
+                    .home-hero-next-race-w .text-eyebrow {
+                        font-size: 0.52rem !important;
+                        line-height: 1.12 !important;
+                    }
+
+                    .home-hero-next-race-rive-w {
+                        width: 3.1rem !important;
+                        height: 2.5rem !important;
+                    }
+
+                    .base-helmet-rive-w {
+                        width: 2.4rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 380px) {
+                    .hero-addon-btns .btn-w {
+                        height: 2.4rem !important;
+                        padding-inline: 0.5rem !important;
+                    }
+
+                    .hero-addon-btns .btn-text {
+                        font-size: 0.7rem !important;
+                    }
+
+                    .hero-addon-chip {
+                        width: 1.72rem !important;
+                        height: 1.72rem !important;
+                    }
+                }
+
+                /* ==========================================================================
+                   11. Unified Spacing Rhythm, Scroll Color Consistency & WCAG Contrast System
+                   ========================================================================== */
+                :root {
+                    --space-section-y: clamp(3.75rem, 7vw, 7.5rem);
+                    --space-section-x: clamp(1rem, 4vw, 3.5rem);
+                    --space-block-gap: clamp(1.5rem, 3vw, 2.75rem);
+                    --space-card-gap: clamp(1rem, 2.2vw, 1.75rem);
+                    --content-max-w: 84rem;
+                }
+
+                /* Harmonized Spacing Rhythm Across All Sections & Viewports */
+                .spacer._20rem.tablet-reduce {
+                    height: clamp(3.5rem, 7.5vw, 9rem) !important;
+                }
+
+                .spacer._14rem {
+                    height: clamp(3.5rem, 7vw, 7.5rem) !important;
+                }
+
+                .spacer._8rem,
+                .spacer._8-75rem.m-6rem,
+                .spacer.is-exe {
+                    height: clamp(2.5rem, 5vw, 5.5rem) !important;
+                }
+
+                .c.home-helmets,
+                .c.is-lando-exe,
+                .c.is-home-collabs,
+                .c.is-callout,
+                .c.is-callout-socials {
+                    padding-inline: var(--space-section-x);
+                }
+
+                #projects .title-layout.grid-main,
+                #stack .title-layout.grid-main {
+                    margin-bottom: var(--space-block-gap);
+                }
+
+                .impact-content-w.is-home {
+                    padding-block: var(--space-section-y);
+                    padding-inline: var(--space-section-x);
+                    gap: var(--space-block-gap);
+                }
+
+                .c.is-callout {
+                    padding-block: var(--space-section-y);
+                }
+
+                .callout-layout {
+                    gap: var(--space-block-gap);
+                }
+
+                .helmet-grid {
+                    gap: var(--space-card-gap) !important;
+                }
+
+                .exe-text-w .g-title-layout {
+                    gap: clamp(1.1rem, 2vw, 1.75rem);
+                }
+
+                /* Dark Sections WCAG AA / AAA Contrast (#282C20 & #111112) */
+                .impact-content-w.is-home {
+                    color: #ebeee0;
+                }
+
+                .impact-content-w.is-home .text-eyebrow {
+                    color: #d5dac8;
+                }
+
+                .impact-content-w.is-home .text-impact-lg-mona strong {
+                    color: #c8e938;
+                }
+
+                .s.home-marquee .text-eyebrow {
+                    color: #ebeee0 !important;
+                }
+
+                #projects .text-title-lg-mona,
+                .c.is-callout .text-cta-short-intro {
+                    color: #f4f4ed !important;
+                }
+
+                #projects .text-title-lg-brier.c-lime-off {
+                    color: #c8e938 !important;
+                }
+
+                #projects .title-para-w.c-grey-on-track,
+                #projects .text-body-reg-mona {
+                    color: #d5dac8 !important;
+                }
+
+                #projects .helmet-grid-item-text-w {
+                    background: rgba(17, 17, 18, 0.78);
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    padding: 0.25rem 0.65rem;
+                    border-radius: 0.45rem;
+                    border: 1px solid rgba(244, 244, 237, 0.12);
+                }
+
+                #projects .text-title-small-label.text {
+                    color: #f4f4ed !important;
+                }
+
+                #projects .text-title-small-label.date {
+                    color: #c8e938 !important;
+                }
+
+                /* Horizontal Scroll Dark -> Light Scrub Safety */
+                .horizontal-item-w .eyebrow-w.c-dark-green-tint-2 {
+                    color: #282c20 !important;
+                    background: rgba(244, 244, 237, 0.88);
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    padding: 0.3rem 0.7rem;
+                    border-radius: 999px;
+                    border: 1px solid rgba(40, 44, 32, 0.14);
+                    width: fit-content;
+                }
+
+                .horizontal-item-w .horizontal-item-text.c-dark-green-tint-1 {
+                    color: #282c20 !important;
+                    text-shadow: 0 2px 18px rgba(244, 244, 237, 0.92);
+                }
+
+                .horizontal-item-w .horizontal-item-text:not(.c-dark-green-tint-1) {
+                    color: #f4f4ed !important;
+                    text-shadow: 0 2px 18px rgba(40, 44, 32, 0.75);
+                }
+
+                /* Light Sections WCAG AA / AAA Contrast (#F4F4ED) */
+                .s.is-otot-home,
+                .s.is-lando-exe,
+                #stack,
+                .s.is-callout-socials {
+                    color: #282c20;
+                }
+
+                .s.is-lando-exe {
+                    background-color: var(--color--white, #f4f4ed);
+                }
+
+                .s.is-otot-home .text-body-reg-mona,
+                .s.is-lando-exe .text-body-reg-mona,
+                #stack .text-body-reg-mona,
+                .s.is-callout-socials .text-body-reg-mona {
+                    color: #3d4135 !important;
+                }
+
+                .s.is-lando-exe .text-eyebrow,
+                #stack .text-eyebrow,
+                .s.is-callout-socials .text-eyebrow {
+                    color: #474b3e !important;
+                }
+
+                .s.is-callout-socials .callout-socials-links-layout .btn-text {
+                    color: #282c20 !important;
+                }
+
+                /* Scroll-Aware Navbar Contrast Protection */
+                [data-nav-theme="light"] .nav-brand [nav-brand-path="1"] {
+                    fill: #f4f4ed !important;
+                }
+
+                [data-nav-theme="light"] .nav-brand [nav-brand-path="2"] {
+                    fill: #d2ff00 !important;
+                }
+
+                [data-nav-theme="dark"] .nav-brand [nav-brand-path="1"],
+                [data-nav-theme="dark"] .nav-brand [nav-brand-path="2"] {
+                    fill: #282c20 !important;
+                }
+
+                .nav .nav-brand-link,
+                .nav .nav-middle {
+                    transition:
+                        background-color 0.28s ease,
+                        box-shadow 0.28s ease,
+                        padding 0.28s ease,
+                        color var(--animation-default);
+                }
+
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-brand-link,
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-middle {
+                    background: rgba(244, 244, 237, 0.82);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border-radius: 0.65rem;
+                    padding: 0.25rem 0.55rem;
+                    box-shadow: 0 6px 20px rgba(40, 44, 32, 0.08);
+                }
+
+                .nav.is-scrolled[data-nav-theme="light"] .nav-brand-link,
+                .nav.is-scrolled[data-nav-theme="light"] .nav-middle {
+                    background: rgba(24, 26, 20, 0.72);
+                    backdrop-filter: blur(10px);
+                    -webkit-backdrop-filter: blur(10px);
+                    border-radius: 0.65rem;
+                    padding: 0.25rem 0.55rem;
+                    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+                }
+
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-ham {
+                    background-color: rgba(244, 244, 237, 0.86) !important;
+                }
+
+                .nav.is-scrolled[data-nav-theme="light"] .nav-ham {
+                    background-color: rgba(24, 26, 20, 0.72) !important;
+                }
+
+                /* ==========================================================================
+                   12. Bottom-Anchored Phone Hero Dock & Cross-Device Scroll/Layout Parity
+                   ========================================================================== */
+                @media screen and (max-width: 991px) {
+                    .horizontal-pin-spacer {
+                        min-height: 340vh !important;
+                    }
+                }
+
+                @media screen and (max-width: 767px) {
+                    .hero-addon-dock {
+                        top: auto !important;
+                        bottom: max(1rem, env(safe-area-inset-bottom)) !important;
+                        left: 50% !important;
+                        right: auto !important;
+                        transform: translateX(-50%) !important;
+                        width: calc(100% - 1.4rem) !important;
+                        max-width: 23rem !important;
+                        align-items: center !important;
+                        gap: 0.42rem !important;
+                        z-index: 30 !important;
+                    }
+
+                    .hero-addon-dock.is-scrolled-past {
+                        transform: translate(-50%, 14px) !important;
+                    }
+
+                    .home-hero-next-race-w {
+                        width: 6.2rem !important;
+                        height: 12.2rem !important;
+                        bottom: max(7.2rem, calc(env(safe-area-inset-bottom) + 6.6rem)) !important;
+                        left: max(0.75rem, env(safe-area-inset-left)) !important;
+                    }
+
+                    .home-hero-touch-controls-w {
+                        bottom: max(7.2rem, calc(env(safe-area-inset-bottom) + 6.6rem)) !important;
+                        right: max(0.75rem, env(safe-area-inset-right)) !important;
+                    }
+
+                    .btn-w.is-touch-swipe {
+                        width: 3.1rem !important;
+                        height: 3.1rem !important;
+                    }
+
+                    .home-hero-touch-desc-w {
+                        right: 3.7rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 479px) and (min-width: 361px) {
+                    .helmet-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                        max-width: 100% !important;
+                        gap: 0.85rem !important;
+                    }
+
+                    .helmet-grid-item-text-w {
+                        max-width: 82% !important;
+                        right: 0.35rem !important;
+                        bottom: 0.35rem !important;
+                        padding: 0.18rem 0.45rem !important;
+                    }
+
+                    .text-title-small-label.text,
+                    .text-title-small-label.date {
+                        font-size: 0.74rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 360px) {
+                    .helmet-grid {
+                        grid-template-columns: 1fr !important;
+                        max-width: 21rem !important;
+                        margin-inline: auto;
+                    }
+                }
+
+                /* ==========================================================================
+                   13. Screenshot-Verified Mobile Scroll Flow, Projects Rhythm & Footer Precision Fixes
+                   ========================================================================== */
+                /* Fix Footer Tech Marquee Pill Overlap on Desktop & Mobile */
+                .footer-marquee .marquee-adv-collection {
+                    display: flex !important;
+                    align-items: center !important;
+                    width: max-content !important;
+                }
+
+                .footer-marquee-item {
+                    display: flex !important;
+                    align-items: center !important;
+                    flex-wrap: nowrap !important;
+                    width: max-content !important;
+                }
+
+                .footer-marquee-logo-w {
+                    flex: 0 0 auto !important;
+                    width: auto !important;
+                    display: inline-flex !important;
+                    align-items: center !important;
+                }
+
+                .footer-marquee-svg {
+                    width: auto !important;
+                    max-width: none !important;
+                    height: 2.3rem !important;
+                    display: block !important;
+                }
+
+                .marquee-spacer.footer {
+                    width: 2rem !important;
+                    min-width: 2rem !important;
+                    flex: 0 0 2rem !important;
+                }
+
+                /* Fix Wide Bulky Scrolled Navbar Brand Pill */
+                .nav.is-scrolled .nav-brand-link {
+                    width: fit-content !important;
+                    padding: 0.2rem 0.5rem !important;
+                }
+
+                .nav.is-scrolled .nav-brand {
+                    width: auto !important;
+                }
+
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-brand-link,
+                .nav.is-scrolled[data-nav-theme="dark"] .nav-middle {
+                    background: rgba(244, 244, 237, 0.92) !important;
+                }
+
+                .nav.is-scrolled[data-nav-theme="light"] .nav-brand-link,
+                .nav.is-scrolled[data-nav-theme="light"] .nav-middle {
+                    background: rgba(20, 22, 17, 0.84) !important;
+                }
+
+                /* Tighten Huge Empty Black Gap in #projects Between Intro and Cards */
+                #projects .title-layout.grid-main {
+                    margin-bottom: 0 !important;
+                }
+
+                #projects .spacer._8-75rem.m-6rem {
+                    height: clamp(1.5rem, 3.5vw, 3.25rem) !important;
+                }
+
+                /* Fix Footer Link Single-Line Clipping & Shadow Offset Globally */
+                .footer-links-col .text-clip-w {
+                    overflow: clip !important;
+                    height: 1.28em !important;
+                    line-height: 1.28 !important;
+                }
+
+                .footer-links-col .btn-text.is-footer,
+                .footer-links-col .btn-text.is-nav {
+                    white-space: nowrap !important;
+                    line-height: 1.28 !important;
+                    --text-offset: 1.28em !important;
+                }
+
+                @media screen and (max-width: 767px) {
+                    /* Fix ON CODE / ON DESIGN Sticky Cut-Off & Portrait Collision */
+                    .sticky-track.is-home-otot {
+                        height: auto !important;
+                    }
+
+                    .sticky-track.is-home-otot > .sticky-item {
+                        position: relative !important;
+                        top: auto !important;
+                    }
+
+                    .s.is-otot-home {
+                        position: relative !important;
+                        z-index: 2 !important;
+                        background-color: #f4f4ed !important;
+                    }
+
+                    .otot-home-inner {
+                        min-height: auto !important;
+                        padding: 3.25rem 1.25rem 2.75rem !important;
+                    }
+
+                    .otot-home-layout {
+                        display: grid !important;
+                        grid-template-columns: 1fr !important;
+                        gap: 2rem !important;
+                        max-width: 24rem !important;
+                        margin-inline: auto !important;
+                    }
+
+                    .otot-home-text-col.is-1,
+                    .otot-home-text-col.is-2 {
+                        text-align: center !important;
+                        align-items: center !important;
+                        transform: none !important;
+                    }
+
+                    .otot-home-p-w {
+                        margin-inline: auto !important;
+                        max-width: 28ch !important;
+                    }
+
+                    .otot-home-img-w,
+                    .otot-home-img-w.is-1,
+                    .otot-home-img-w.is-2 {
+                        display: none !important;
+                    }
+
+                    .s.is-otot-end {
+                        position: relative !important;
+                        z-index: 3 !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        background-color: #111112 !important;
+                    }
+
+                    .otot-home-end-img-w {
+                        height: clamp(13rem, 48vw, 20rem) !important;
+                        min-height: 0 !important;
+                        overflow: hidden !important;
+                    }
+
+                    .image.is-otot-home-end {
+                        width: 100% !important;
+                        height: 100% !important;
+                        object-fit: cover !important;
+                        transform: none !important;
+                    }
+
+                    /* Tighten #projects Gap on Mobile */
+                    #projects .c.home-helmets {
+                        padding-top: 2.5rem !important;
+                    }
+
+                    #projects .spacer._8-75rem.m-6rem {
+                        height: 1.35rem !important;
+                    }
+
+                    /* Fix Mobile Footer Stage Overlap & Bottom Notch Clearance (Desktop Unchanged) */
+                    .footer-inner-layout {
+                        padding: 3.75rem 1.25rem 5.25rem !important;
+                    }
+
+                    .footer-stage {
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                        align-items: start !important;
+                        row-gap: 1.5rem !important;
+                        column-gap: 0.75rem !important;
+                        margin-top: 1.5rem !important;
+                    }
+
+                    .footer-bg-helmet-w {
+                        grid-column: 1 / -1 !important;
+                        grid-row: 1 !important;
+                        max-width: 11.5rem !important;
+                        margin-inline: auto !important;
+                    }
+
+                    .footer-bg-img {
+                        margin: 0 auto !important;
+                    }
+
+                    .footer-links-col:nth-child(1) {
+                        grid-column: 1 !important;
+                        grid-row: 2 !important;
+                        align-items: center !important;
+                        text-align: center !important;
+                        padding: 0 !important;
+                    }
+
+                    .footer-links-col:nth-child(2) {
+                        grid-column: 2 !important;
+                        grid-row: 2 !important;
+                        align-items: center !important;
+                        text-align: center !important;
+                        padding: 0 !important;
+                    }
+
+                    .footer-links-layout {
+                        align-items: center !important;
+                    }
+
+                    .footer-links-col .btn-text.is-footer {
+                        font-size: clamp(0.92rem, 3.6vw, 1.08rem) !important;
+                    }
+
+                    .footer-links-col .btn-text.is-nav {
+                        font-size: 0.94rem !important;
+                    }
+
+                    .footer-marquee {
+                        margin-top: 1.5rem !important;
+                        margin-bottom: 1.25rem !important;
+                    }
+
+                    .footer-marquee-svg {
+                        height: 1.85rem !important;
+                    }
+
+                    .footer-legal-links-w {
+                        padding-top: 0.5rem !important;
+                        padding-bottom: 0.5rem !important;
+                        gap: 0.45rem !important;
+                    }
+
+                    .footer-legal-links-w .text-title-small-label,
+                    .footer-legal-links-w .btn-text,
+                    .footer-legal-links-w .text-link-w {
+                        font-size: 0.78rem !important;
+                        line-height: 1.4 !important;
+                    }
+                }
+
+                @media screen and (max-width: 380px) {
+                    .footer-stage {
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                    }
+
+                    .footer-links-col .btn-text.is-footer {
+                        font-size: 0.86rem !important;
+                    }
+                }
+
+                /* ==========================================================================
+                   14. Hero STATUS Widget (.home-hero-next-race-w) Precision Layout & Styling
+                   ========================================================================== */
+                .home-hero-next-race-w {
+                    display: flex !important;
+                    flex-direction: column !important;
+                    justify-content: flex-start !important;
+                    width: 7.45rem !important;
+                    height: auto !important;
+                    aspect-ratio: 119 / 244 !important;
+                    color: #282c20 !important;
+                    box-sizing: border-box !important;
+                    overflow: hidden !important;
+                }
+
+                .home-hero-next-race-outline {
+                    position: absolute !important;
+                    inset: 0 !important;
+                    width: 100% !important;
+                    height: 100% !important;
+                    z-index: -1 !important;
+                    pointer-events: none !important;
+                }
+
+                .home-hero-next-race-outline svg {
+                    width: 100% !important;
+                    height: 100% !important;
+                    display: block !important;
+                }
+
+                .home-hero-next-race-outline path {
+                    fill: rgba(255, 255, 255, 0.76);
+                    stroke: rgba(40, 44, 32, 0.34);
+                }
+
+                .home-hero-next-race-top {
+                    height: 9% !important;
+                    min-height: 1.05rem !important;
+                    width: 100% !important;
+                    left: 0 !important;
+                    padding: 0 0 0 0.35rem !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: flex-start !important;
+                    box-sizing: border-box !important;
+                }
+
+                .home-hero-next-race-row.is-1,
+                .home-hero-next-race-row.is-1 .nr-list,
+                .home-hero-next-race-row.is-1 .w-dyn-item {
+                    width: 100% !important;
+                    height: auto !important;
+                    flex: 1 1 0 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    padding: 0 !important;
+                }
+
+                .home-hero-next-race-row,
+                .home-hero-next-race-row.is-2 {
+                    width: 100% !important;
+                    height: auto !important;
+                    flex: 1 1 0 !important;
+                    display: flex !important;
+                    flex-direction: column !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    gap: 0.28rem !important;
+                    padding: 0.45rem 0.35rem !important;
+                    box-sizing: border-box !important;
+                    text-decoration: none !important;
+                }
+
+                .home-hero-next-race-rive-w {
+                    width: 66% !important;
+                    max-width: 4.6rem !important;
+                    height: auto !important;
+                    aspect-ratio: 88 / 75 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    margin: 0 auto !important;
+                    flex: none !important;
+                }
+
+                .home-hero-next-race-rive,
+                .home-hero-next-race-rive svg {
+                    width: 100% !important;
+                    height: 100% !important;
+                    display: block !important;
+                    margin: 0 !important;
+                }
+
+                .home-hero-next-race-w .base-helmet-rive-w {
+                    width: 58% !important;
+                    max-width: 3.6rem !important;
+                    height: auto !important;
+                    aspect-ratio: 97 / 50 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    margin: 0 auto !important;
+                    flex: none !important;
+                }
+
+                .home-hero-next-race-w .base-helmet-rive,
+                .home-hero-next-race-w .base-helmet-rive svg {
+                    width: 100% !important;
+                    height: 100% !important;
+                    display: block !important;
+                }
+
+                .home-hero-next-race-w .eyebrow-w,
+                .home-hero-next-race-w .eyebrow-w.gap0-25,
+                .home-hero-next-race-w .eyebrow-w.hero-next-race {
+                    display: flex !important;
+                    flex-direction: column !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    gap: 0.08rem !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    padding: 0 0.2rem !important;
+                    text-align: center !important;
+                    box-sizing: border-box !important;
+                }
+
+                .home-hero-next-race-w .text-eyebrow {
+                    color: #282c20 !important;
+                    font-size: 0.62rem !important;
+                    font-weight: 700 !important;
+                    line-height: 1.18 !important;
+                    letter-spacing: 0.03em !important;
+                    text-align: center !important;
+                }
+
+                .home-hero-next-race-line {
+                    width: 76% !important;
+                    height: 1px !important;
+                    flex: none !important;
+                    margin: 0 auto !important;
+                    background-color: rgba(40, 44, 32, 0.22) !important;
+                }
+
+                @media screen and (max-width: 991px) {
+                    .home-hero-next-race-w {
+                        width: 6.7rem !important;
+                        height: auto !important;
+                    }
+
+                    .home-hero-next-race-w .text-eyebrow {
+                        font-size: 0.56rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 767px) {
+                    .home-hero-next-race-w {
+                        width: 5.85rem !important;
+                        height: auto !important;
+                        bottom: max(7.2rem, calc(env(safe-area-inset-bottom) + 6.6rem)) !important;
+                        left: max(0.75rem, env(safe-area-inset-left)) !important;
+                    }
+
+                    .home-hero-next-race-w .text-eyebrow {
+                        font-size: 0.48rem !important;
+                        line-height: 1.15 !important;
+                        letter-spacing: 0.02em !important;
+                    }
+
+                    .home-hero-next-race-row,
+                    .home-hero-next-race-row.is-2 {
+                        gap: 0.2rem !important;
+                        padding: 0.3rem 0.25rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 380px) {
+                    .home-hero-next-race-w {
+                        width: 5.35rem !important;
+                    }
+
+                    .home-hero-next-race-w .text-eyebrow {
+                        font-size: 0.44rem !important;
+                    }
+                }
+
+                .horizontal-track,
+                .image.is-horizontal-scroll,
+                .image.is-exe-scroll {
+                    will-change: transform;
+                }
             </style>
         </div>
     </div>
-    <div data-nav-wrap="" data-nav-theme="light" class="nav">
+    <div data-nav-wrap="" data-nav-theme="dark" class="nav">
         <div class="nav-inner">
             <a title="Developer Home" data-nav-group="brand" data-taxi-ignore="true" href="#top" aria-current="page"
                 class="nav-brand-link w-inline-block w--current">
@@ -2875,22 +4715,33 @@
         <div class="transition-rive w-embed">
             <canvas data-rive-primary style="display:none;"></canvas>
             <div class="coder-transition-stage" aria-hidden="true">
-                <svg class="coder-transition-svg" viewBox="0 0 1728 1117" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <svg class="coder-transition-svg" viewBox="0 0 1728 1117" preserveAspectRatio="xMidYMid slice"
+                    xmlns="http://www.w3.org/2000/svg">
                     <!-- Solid #D2FF00 Base Backdrop (active during splash intro) -->
-                    <rect id="coder-solid-lime" x="-100" y="-100" width="1928" height="1317" fill="#D2FF00"/>
+                    <rect id="coder-solid-lime" x="-100" y="-100" width="1928" height="1317" fill="#D2FF00" />
 
                     <!-- Center Rounded-Square Portal Zoom Cutout (active during page-in / page-out) -->
                     <g id="coder-portal-group" transform="translate(864 558.5) scale(0.01)" style="visibility:hidden;">
-                        <path id="coder-portal-path" fill="#D2FF00" fill-rule="evenodd" d="M-250000,-250000 H250000 V250000 H-250000 Z M-28,-50 H28 A22,22 0 0 1 50,-28 V28 A22,22 0 0 1 28,50 H-28 A22,22 0 0 1 -50,28 V-28 A22,22 0 0 1 -28,-50 Z"/>
+                        <path id="coder-portal-path" fill="#D2FF00" fill-rule="evenodd"
+                            d="M-250000,-250000 H250000 V250000 H-250000 Z M-28,-50 H28 A22,22 0 0 1 50,-28 V28 A22,22 0 0 1 28,50 H-28 A22,22 0 0 1 -50,28 V-28 A22,22 0 0 1 -28,-50 Z" />
                     </g>
 
                     <!-- Centered Rounded-Square </> Emblem -->
                     <g id="coder-logo-group" transform="translate(864 558.5) scale(1)">
                         <g transform="scale(2.3636) translate(-22 -22)">
-                            <path class="coder-trim-stroke" data-coder-trim="box" d="M 22 3 H 32 A 9 9 0 0 1 41 12 V 32 A 9 9 0 0 1 32 41 H 12 A 9 9 0 0 1 3 32 V 12 A 9 9 0 0 1 12 3 H 22" stroke="#282C20" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                            <path class="coder-trim-stroke" data-coder-trim="lt" d="M 16 15.5 L 9.5 22 L 16 28.5" stroke="#282C20" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                            <path class="coder-trim-stroke" data-coder-trim="slash" d="M 24.5 13 L 19.5 31" stroke="#282C20" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                            <path class="coder-trim-stroke" data-coder-trim="gt" d="M 28 15.5 L 34.5 22 L 28 28.5" stroke="#282C20" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                            <path class="coder-trim-stroke" data-coder-trim="box"
+                                d="M 22 3 H 32 A 9 9 0 0 1 41 12 V 32 A 9 9 0 0 1 32 41 H 12 A 9 9 0 0 1 3 32 V 12 A 9 9 0 0 1 12 3 H 22"
+                                stroke="#282C20" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"
+                                fill="none" />
+                            <path class="coder-trim-stroke" data-coder-trim="lt" d="M 16 15.5 L 9.5 22 L 16 28.5"
+                                stroke="#282C20" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"
+                                fill="none" />
+                            <path class="coder-trim-stroke" data-coder-trim="slash" d="M 24.5 13 L 19.5 31"
+                                stroke="#282C20" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"
+                                fill="none" />
+                            <path class="coder-trim-stroke" data-coder-trim="gt" d="M 28 15.5 L 34.5 22 L 28 28.5"
+                                stroke="#282C20" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"
+                                fill="none" />
                         </g>
                     </g>
                 </svg>
@@ -3026,6 +4877,139 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="hero-addon-dock" aria-label="Quick Portfolio Actions">
+                                    <div class="hero-addon-btns">
+                                        <a data-anim="text-hover" data-theme="lime" data-taxi-ignore="true"
+                                            href="#projects" class="btn-w w-inline-block">
+                                            <div class="btn-inner">
+                                                <div class="btn-icon-w">
+                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                        <path
+                                                            d="M4.5 16.5C3 17.76 2.5 21.5 2.5 21.5C2.5 21.5 6.24 21 7.5 19.5C8.21 18.66 8.2 17.37 7.41 16.59C6.63 15.8 5.34 15.79 4.5 16.5Z"
+                                                            stroke="currentColor" stroke-width="2"
+                                                            stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path
+                                                            d="M12 15L9 12C10.33 8.15 13.79 4.74 18.5 3.5C19.5 3.25 20.75 3.5 20.5 5.5C19.26 10.21 15.85 13.67 12 15Z"
+                                                            stroke="currentColor" stroke-width="2"
+                                                            stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </div>
+                                                <div class="btn-inner-text-w">
+                                                    <div split-text="chars" class="btn-text">View Projects</div>
+                                                </div>
+                                                <div class="btn-icon-w">
+                                                    <svg class="hero-addon-arrow" width="14" height="14"
+                                                        viewBox="0 0 16 16" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor"
+                                                            stroke-width="1.8" stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a data-anim="text-hover" data-taxi-ignore="true"
+                                            href="./assets/portfolio/Hasan-Al-Amodi-CV.pdf"
+                                            download="Hasan-Mohammed-Al-Amodi-CV.pdf"
+                                            class="btn-w is-hero-outline w-inline-block">
+                                            <div class="btn-inner">
+                                                <div class="btn-icon-w">
+                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                        <path d="M21 15V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V15"
+                                                            stroke="currentColor" stroke-width="2"
+                                                            stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M7 10L12 15L17 10M12 15V3" stroke="currentColor"
+                                                            stroke-width="2" stroke-linecap="round"
+                                                            stroke-linejoin="round" />
+                                                    </svg>
+                                                </div>
+                                                <div class="btn-inner-text-w">
+                                                    <div split-text="chars" class="btn-text">Download CV</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="hero-addon-tech" aria-label="Core Technologies">
+                                        <span class="hero-addon-chip" title="Flutter">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path d="M14.314 2L3.5 12.814L6.829 16.143L20.971 2H14.314Z"
+                                                    fill="#47C5FB" />
+                                                <path
+                                                    d="M14.314 11.486L8.486 17.314L11.814 20.643L15.143 17.314L20.971 11.486H14.314Z"
+                                                    fill="#00569E" />
+                                                <path d="M11.814 20.643L14.314 22H20.971L15.143 17.314L11.814 20.643Z"
+                                                    fill="#00B5F8" />
+                                            </svg>
+                                        </span>
+                                        <span class="hero-addon-chip" title="React">
+                                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <circle cx="12" cy="12" r="2.2" fill="#00D8FF" />
+                                                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#00D8FF"
+                                                    stroke-width="1.35" />
+                                                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"
+                                                    stroke="#00D8FF" stroke-width="1.35" />
+                                                <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"
+                                                    stroke="#00D8FF" stroke-width="1.35" />
+                                            </svg>
+                                        </span>
+                                        <span class="hero-addon-chip" title="Laravel">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path
+                                                    d="M4 5.5L8.2 3.2L12.4 5.5V10.5L16.2 8.4L20 10.5V15.3L12.4 19.6L4 14.9V5.5Z"
+                                                    stroke="#FF2D20" stroke-width="1.6" stroke-linejoin="round" />
+                                                <path
+                                                    d="M4 5.5L8.2 7.8L12.4 5.5M8.2 7.8V17.2M12.4 10.5L16.2 12.6L20 10.5"
+                                                    stroke="#FF2D20" stroke-width="1.4" stroke-linejoin="round" />
+                                            </svg>
+                                        </span>
+                                        <span class="hero-addon-chip" title="Figma">
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path d="M8.5 3H12V9H8.5A3 3 0 0 1 8.5 3Z" fill="#F24E1E" />
+                                                <path d="M12 3H15.5A3 3 0 0 1 15.5 9H12V3Z" fill="#FF7262" />
+                                                <path d="M8.5 9H12V15H8.5A3 3 0 0 1 8.5 9Z" fill="#A259FF" />
+                                                <path d="M15.5 9A3 3 0 1 1 15.5 15A3 3 0 1 1 15.5 9Z" fill="#1ABCFE" />
+                                                <path d="M8.5 15H12V18A3 3 0 1 1 8.5 15Z" fill="#0ACF83" />
+                                            </svg>
+                                        </span>
+                                        <span class="hero-addon-chip" title="Firebase">
+                                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path d="M5 17.2L8.2 3.6C8.4 2.8 9.5 2.7 9.9 3.4L12.5 8.5L5 17.2Z"
+                                                    fill="#FFA000" />
+                                                <path d="M5 17.2L12.5 8.5L15.1 10.8L5 17.2Z" fill="#F57C00" />
+                                                <path
+                                                    d="M5 17.2L17.4 6.6C18 6.1 19 6.5 19.1 7.3L20.5 17.2L12.7 21.6L5 17.2Z"
+                                                    fill="#FFCA28" />
+                                            </svg>
+                                        </span>
+                                        <span class="hero-addon-chip" title="Vue.js">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path d="M2 4H6.2L12 14L17.8 4H22L12 21L2 4Z" fill="#41B883" />
+                                                <path d="M6.2 4H9.8L12 7.8L14.2 4H17.8L12 14L6.2 4Z" fill="#35495E" />
+                                            </svg>
+                                        </span>
+                                        <span class="hero-addon-chip" title="GitHub">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                                                    fill="#0F172A" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                                <a data-taxi-ignore="true" href="#projects" class="hero-addon-scroll">
+                                    <span class="hero-addon-mouse" aria-hidden="true"><span
+                                            class="hero-addon-wheel"></span></span>
+                                    <span>Scroll</span>
+                                </a>
                             </div>
                         </section>
                         <section class="s home-marquee">
@@ -3063,7 +5047,7 @@
                     <div data-hero-rive-tracker="" class="hero-eyebrow-tracker"></div>
                     <div data-hero-rive-tracker="" class="hero-rive-tracker"></div>
                 </div>
-                <section id="engineering" class="s">
+                <section id="engineering" data-nav-theme-target="light" class="s">
                     <div class="c">
                         <div class="impact-content-w is-home">
                             <div class="impact-icon-w">
@@ -3289,7 +5273,7 @@
                 </section>
                 <div data-otot-section="" class="sticky-track is-home-otot">
                     <div class="sticky-item">
-                        <section data-otot-top="" data-designmode-white="" class="s is-otot-home">
+                        <section data-otot-top="" data-nav-theme-target="dark" data-designmode-white="" class="s is-otot-home">
                             <div class="c is-otot-home">
                                 <div class="otot-home-inner">
                                     <div class="otot-home-layout">
@@ -3431,7 +5415,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3494,7 +5479,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3558,7 +5544,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3622,7 +5609,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3686,7 +5674,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3749,7 +5738,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3813,7 +5803,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3877,7 +5868,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -3941,7 +5933,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -4005,7 +5998,8 @@
                                                             xmlns="http://www.w3.org/2000/svg">
                                                             <path
                                                                 d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z"
-                                                                stroke="currentColor" stroke-width="1" /></svg>
+                                                                stroke="currentColor" stroke-width="1" />
+                                                        </svg>
                                                     </div>
                                                 </div>
                                                 <div class="helmet-grid-item-img-w">
@@ -4703,12 +6697,30 @@
                     try { window.closeNavigation(); } catch (_) { }
                 }
                 if (window.lenis && typeof window.lenis.scrollTo === 'function') {
-                    window.lenis.scrollTo(target, { duration: 1.1 });
+                    window.lenis.scrollTo(target, { duration: 1.5 });
                 } else {
                     target.scrollIntoView({ behavior: 'smooth' });
                 }
             });
         });
+
+        (function () {
+            var dock = document.querySelector('.hero-addon-dock');
+            var scrollCue = document.querySelector('.hero-addon-scroll');
+            var navWrap = document.querySelector('[data-nav-wrap]');
+            if (!dock && !scrollCue && !navWrap) return;
+            function updateHeroOverlay() {
+                var scrollY = window.scrollY || window.pageYOffset || 0;
+                var threshold = (window.innerHeight || 800) * 0.22;
+                var hide = scrollY > threshold;
+                if (dock) dock.classList.toggle('is-scrolled-past', hide);
+                if (scrollCue) scrollCue.classList.toggle('is-scrolled-past', hide);
+                if (navWrap) navWrap.classList.toggle('is-scrolled', scrollY > 40);
+            }
+            window.addEventListener('scroll', updateHeroOverlay, { passive: true });
+            window.addEventListener('resize', updateHeroOverlay, { passive: true });
+            updateHeroOverlay();
+        })();
     </script>
 </body>
 

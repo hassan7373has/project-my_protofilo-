@@ -43463,11 +43463,12 @@ function I_() {
                 if (Array.from(E.children).forEach((q) => {
                         Z += q.offsetWidth
                     }), Z > C) C = Z
-            } else Q.style.height = `${H}px`;
+            } else Q.style.height = `${Math.round(H * 1.35)}px`;
             TA.refresh()
         }
+        let __lastW = window.innerWidth;
         K(), window.addEventListener("resize", () => {
-            setTimeout(K, 200)
+            if (window.innerWidth !== __lastW) __lastW = window.innerWidth, setTimeout(K, 200)
         });
 
         function J(H) {
@@ -43494,7 +43495,7 @@ function I_() {
                 trigger: Q,
                 start: "top bottom",
                 end: "bottom bottom",
-                scrub: 1,
+                scrub: 1.45,
                 invalidateOnRefresh: !0,
                 onEnter: U
             }
@@ -43508,7 +43509,7 @@ function I_() {
                     containerAnimation: G,
                     start: "left right",
                     end: "right left",
-                    scrub: !0,
+                    scrub: 0.6,
                     onUpdate: (q) => {
                         let W = 4 * q.progress;
                         m.set(H, {
@@ -43707,7 +43708,7 @@ function ZZ() {
                 trigger: A,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: !0
+                scrub: 0.9
             }
         })
     })
@@ -44955,7 +44956,7 @@ function PL() {
                     trigger: I,
                     start: J,
                     end: U,
-                    scrub: !0,
+                    scrub: 0.9,
                     ease: "cubic-bezier(1, 0, 0.37, 1)",
                     invalidateOnRefresh: !0,
                     onUpdate: ($) => {
@@ -45014,7 +45015,7 @@ function Z_() {
             trigger: Q,
             start: "top bottom",
             end: "center bottom",
-            scrub: !0
+            scrub: 0.9
         }
     });
     if (G.to(C, {
@@ -45032,7 +45033,7 @@ function Z_() {
             trigger: Q,
             start: "top bottom",
             end: "bottom bottom",
-            scrub: !0
+            scrub: 0.9
         }
     }).to(E, {
         y: "0",
@@ -45072,7 +45073,7 @@ function H_() {
             trigger: A,
             start: "top bottom",
             end: "bottom bottom",
-            scrub: !0
+            scrub: 0.9
         }
     }), m.to([E, I], {
         x: 0,
@@ -45081,7 +45082,7 @@ function H_() {
             trigger: A,
             start: "top bottom",
             end: "60% bottom",
-            scrub: !0
+            scrub: 0.9
         }
     })
 }
@@ -45099,7 +45100,7 @@ function k$() {
             trigger: A,
             start: "top bottom",
             end: "bottom top",
-            scrub: !0
+            scrub: 0.9
         }
     })
 }
@@ -45116,7 +45117,7 @@ function q_() {
             trigger: A,
             start: "top bottom",
             end: "bottom center",
-            scrub: !0
+            scrub: 0.9
         }
     })
 }
@@ -45146,7 +45147,7 @@ function Y_() {
                 trigger: A,
                 start: "top bottom",
                 end: "bottom top",
-                scrub: !0
+                scrub: 0.9
             }
         })
     })
@@ -47169,7 +47170,7 @@ var x_ = "1.1.20",
             this.scrollTo(this.targetScroll + q, {
                 programmatic: !1,
                 ...Y ? {
-                    lerp: $ ? this.options.syncTouchLerp : 1
+                    lerp: $ ? this.options.syncTouchLerp : 0.24
                 } : {
                     lerp: this.options.lerp,
                     duration: this.options.duration,
@@ -47348,16 +47349,21 @@ QD(BV, {
 class QV {
     constructor() {
         if (!window.landoGL) window.landoGL = {};
-        this.isDesktop = window.innerWidth > 991, this.lenis = this.createLenisInstance(), window.lenis = this.lenis, this.init(), window.addEventListener("resize", this.handleResize.bind(this))
+        this._raf = (A) => {
+            if (this.lenis) this.lenis.raf(A * 1000)
+        }, this._onResize = this.handleResize.bind(this), this.isDesktop = window.innerWidth > 991, this.lenis = this.createLenisInstance(), window.lenis = this.lenis, this.init(), window.addEventListener("resize", this._onResize)
     }
     createLenisInstance() {
         let A = {
             infinite: !1,
-            lerp: 0.1,
+            lerp: 0.072,
             smoothWheel: !0,
-            touchMultiplier: 1.25,
-            autoResize: !0,
-            syncTouch: !0
+            wheelMultiplier: 0.72,
+            touchMultiplier: 0.85,
+            touchInertiaMultiplier: 12,
+            syncTouch: !0,
+            syncTouchLerp: 0.075,
+            autoResize: !0
         };
         if (this.isDesktop) return new u$({ ...A,
             wrapper: document.documentElement,
@@ -47379,11 +47385,11 @@ class QV {
         }
     }
     init() {
-        this.lenis.on("scroll", (A) => {
+        TA.config({
+            ignoreMobileResize: !0
+        }), this.lenis.on("scroll", (A) => {
             TA.update()
-        }), m.ticker.add((A) => {
-            this.lenis.raf(A * 1000)
-        }, !1, !0), m.ticker.lagSmoothing(0), window.lenis.resize = this.resize.bind(this)
+        }), m.ticker.remove(this._raf), m.ticker.add(this._raf, !1, !0), m.ticker.lagSmoothing(0), window.lenis.resize = this.resize.bind(this)
     }
     scrollTo(A, Q = {}) {
         let B = {
@@ -47402,7 +47408,7 @@ class QV {
         if (this.lenis) this.lenis.resize(), TA.refresh()
     }
     destroy() {
-        if (window.removeEventListener("resize", this.handleResize.bind(this)), this.lenis) this.lenis.destroy(), m.ticker.remove(this.lenis.raf), this.lenis = null
+        if (window.removeEventListener("resize", this._onResize), m.ticker.remove(this._raf), this.lenis) this.lenis.destroy(), this.lenis = null
     }
     getCurrentScroll() {
         return this.lenis.scroll
