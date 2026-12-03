@@ -4480,6 +4480,53 @@
                 .image.is-exe-scroll {
                     will-change: transform;
                 }
+
+                /* ==========================================================================
+                   15. Development Studio Visor Clearance & Contrast Fix
+                   ========================================================================== */
+                .s.is-lando-exe {
+                    background-color: #f4f4ed !important;
+                }
+
+                .exe-top-visor {
+                    height: 7.5rem !important;
+                    z-index: 1 !important;
+                    pointer-events: none !important;
+                }
+
+                .c.is-lando-exe {
+                    position: relative !important;
+                    z-index: 2 !important;
+                }
+
+                .spacer.is-exe {
+                    height: 9.75rem !important;
+                }
+
+                .exe-text-w .text-eyebrow.large,
+                .exe-text-w .text-impact-lg-mona.reduce {
+                    color: #282c20 !important;
+                }
+
+                @media screen and (max-width: 991px) {
+                    .exe-top-visor {
+                        height: 5.5rem !important;
+                    }
+
+                    .spacer.is-exe {
+                        height: 7.5rem !important;
+                    }
+                }
+
+                @media screen and (max-width: 767px) {
+                    .exe-top-visor {
+                        height: 4rem !important;
+                    }
+
+                    .spacer.is-exe {
+                        height: 5.75rem !important;
+                    }
+                }
             </style>
         </div>
     </div>
