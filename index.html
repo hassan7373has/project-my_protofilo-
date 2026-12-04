@@ -4527,6 +4527,94 @@
                         height: 5.75rem !important;
                     }
                 }
+
+                /* ==========================================================================
+                   16. Anti-Inspect & Content Protection
+                   ========================================================================== */
+                body {
+                    -webkit-user-select: none;
+                    user-select: none;
+                    -webkit-touch-callout: none;
+                }
+
+                input,
+                textarea {
+                    -webkit-user-select: text;
+                    user-select: text;
+                }
+
+                img {
+                    -webkit-user-drag: none;
+                }
+
+                body.is-inspect-blocked .page-w,
+                body.is-inspect-blocked .nav {
+                    filter: blur(18px) !important;
+                    pointer-events: none !important;
+                }
+
+                #dev-inspect-guard {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 2147483647;
+                    display: none;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 1.5rem;
+                    background: rgba(17, 18, 14, 0.96);
+                    backdrop-filter: blur(18px);
+                    -webkit-backdrop-filter: blur(18px);
+                    color: #f4f4ed;
+                    text-align: center;
+                    font-family: 'Mona Sans', sans-serif;
+                }
+
+                body.is-inspect-blocked #dev-inspect-guard {
+                    display: flex;
+                }
+
+                .dev-guard-card {
+                    max-width: 28rem;
+                    width: 100%;
+                    padding: 2rem 1.75rem;
+                    border-radius: 1.25rem;
+                    background: linear-gradient(165deg, #1b1e15 0%, #11120e 100%);
+                    border: 1px solid rgba(210, 255, 0, 0.35);
+                    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.85rem;
+                }
+
+                .dev-guard-badge {
+                    width: 3.25rem;
+                    height: 3.25rem;
+                    border-radius: 0.9rem;
+                    border: 1.5px solid #d2ff00;
+                    background: rgba(210, 255, 0, 0.12);
+                    color: #d2ff00;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 800;
+                    font-size: 1.15rem;
+                }
+
+                .dev-guard-title {
+                    margin: 0;
+                    font-size: 1.35rem;
+                    font-weight: 800;
+                    color: #f4f4ed;
+                    letter-spacing: -0.02em;
+                }
+
+                .dev-guard-desc {
+                    margin: 0;
+                    font-size: 0.92rem;
+                    line-height: 1.5;
+                    color: #c8cbbd;
+                }
             </style>
         </div>
     </div>
@@ -6768,7 +6856,72 @@
             window.addEventListener('resize', updateHeroOverlay, { passive: true });
             updateHeroOverlay();
         })();
+
+        (function () {
+            function isEditableTarget(el) {
+                if (!el || !el.tagName) return false;
+                var tag = el.tagName.toUpperCase();
+                return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+            }
+
+            document.addEventListener('contextmenu', function (e) {
+                if (!isEditableTarget(e.target)) e.preventDefault();
+            });
+
+            document.addEventListener('dragstart', function (e) {
+                e.preventDefault();
+            });
+
+            ['copy', 'cut', 'selectstart'].forEach(function (evtName) {
+                document.addEventListener(evtName, function (e) {
+                    if (!isEditableTarget(e.target)) e.preventDefault();
+                });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                var key = (e.key || '').toUpperCase();
+                var mod = e.ctrlKey || e.metaKey;
+                if (
+                    e.key === 'F12' ||
+                    e.keyCode === 123 ||
+                    (mod && e.shiftKey && (key === 'I' || key === 'J' || key === 'C' || key === 'K')) ||
+                    (mod && (key === 'U' || key === 'S'))
+                ) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, true);
+
+            var isDesktopNonTouch = !('ontouchstart' in window) && (navigator.maxTouchPoints || 0) === 0;
+            function checkDevTools() {
+                if (!isDesktopNonTouch || window.outerWidth <= 991) {
+                    document.body.classList.remove('is-inspect-blocked');
+                    return;
+                }
+                var widthDiff = Math.abs(window.outerWidth - window.innerWidth);
+                var heightDiff = Math.abs(window.outerHeight - window.innerHeight);
+                var opened = widthDiff > 200 || heightDiff > 200;
+                document.body.classList.toggle('is-inspect-blocked', opened);
+            }
+
+            window.addEventListener('resize', checkDevTools, { passive: true });
+            setInterval(checkDevTools, 800);
+            checkDevTools();
+
+            try {
+                console.clear();
+                console.log('%cProtected Portfolio — © 2026 Hasan Mohammed Al-Amodi', 'color:#d2ff00;background:#11120e;padding:6px 12px;border-radius:6px;font-weight:700;');
+            } catch (_) { }
+        })();
     </script>
+    <div id="dev-inspect-guard" role="alert" aria-live="assertive">
+        <div class="dev-guard-card">
+            <div class="dev-guard-badge" aria-hidden="true">&lt;/&gt;</div>
+            <h2 class="dev-guard-title">Protected Portfolio</h2>
+            <p class="dev-guard-desc">Developer inspection is disabled on this website. Please close DevTools to continue viewing.</p>
+        </div>
+    </div>
 </body>
 
 </html>
